@@ -1,474 +1,1462 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VOLT 23 — детейлинг и премиум-мойка в Краснодаре</title>
-  <meta name="description" content="Студия детейлинга и автомойки VOLT 23 в Краснодаре. Мойка, химчистка, полировка и керамика. Запись в день обращения. Предновогодняя акция до 31 декабря." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: "#06070b",
-            panel: "#10141c",
-            line: "#242a36",
-            lime: "#d6ff3c",
-            cyan: "#3ef2ff",
-            magenta: "#ff4d8d"
-          },
-          fontFamily: {
-            sans: ["Manrope", "sans-serif"],
-            display: ["Unbounded", "sans-serif"]
-          },
-          boxShadow: {
-            glow: "0 0 40px rgba(214, 255, 60, 0.18)",
-            cyan: "0 0 40px rgba(62, 242, 255, 0.16)"
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebDev — Разработка современных сайтов под ключ</title>
+    <meta name="description" content="Разработка современных продающих сайтов и лендингов под ключ за 1–3 дня. Адаптивная верстка, высокая скорость загрузки и подключение заявок в Telegram.">
+    <meta name="theme-color" content="#09090b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind = {
+            config: {
+                theme: {
+                    extend: {
+                        colors: {
+                            dark: {
+                                950: "#09090b",
+                                900: "#101014",
+                                800: "#18181f",
+                                700: "#24242d"
+                            },
+                            neon: {
+                                green: "#a3ff4f",
+                                blue: "#5ee7ff",
+                                purple: "#a78bfa"
+                            }
+                        },
+                        fontFamily: {
+                            sans: ["Manrope", "sans-serif"],
+                            display: ["DM Sans", "sans-serif"]
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #111116;
+            --surface-light: #191920;
+            --text: #f4f4f5;
+            --muted: #92929e;
+            --accent: #a3ff4f;
         }
-      }
-    };
-  </script>
-  <style>
-    :root { color-scheme: dark; }
-    html { scroll-behavior: smooth; }
-    body {
-      background:
-        radial-gradient(900px 480px at 85% -10%, rgba(62, 242, 255, 0.14), transparent 55%),
-        radial-gradient(700px 420px at -10% 20%, rgba(214, 255, 60, 0.1), transparent 50%),
-        #06070b;
-    }
-    body::before {
-      content: "";
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      opacity: 0.18;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    }
-    .marquee { animation: slide 28s linear infinite; }
-    @keyframes slide {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    dialog {
-      margin: auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      width: min(560px, calc(100% - 1.5rem));
-      max-height: calc(100vh - 2rem);
-    }
-    dialog::backdrop {
-      background: rgba(3, 5, 10, 0.74);
-      backdrop-filter: blur(10px);
-    }
-    dialog[open] .sheet { animation: pop 0.28s ease; }
-    @keyframes pop {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .marquee, dialog[open] .sheet { animation: none; }
-    }
-  </style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Manrope", sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        ::selection {
+            color: #09090b;
+            background: var(--accent);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container-custom {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .gradient-text {
+            color: transparent;
+            background: linear-gradient(100deg, #a3ff4f 0%, #d7ff9f 45%, #5ee7ff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .gradient-border {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(163,255,79,.45), rgba(94,231,255,.12), rgba(167,139,250,.35));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+        }
+
+        .glow {
+            box-shadow: 0 0 35px rgba(163,255,79,.13);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 25px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #b7ff78;
+            box-shadow: 0 10px 35px rgba(163,255,79,.22);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 20px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 11px;
+            color: #f4f4f5;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255,255,255,.035);
+            transition: .25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(163,255,79,.5);
+            background: rgba(163,255,79,.07);
+            color: var(--accent);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(163,255,79,.8);
+        }
+
+        .section-title {
+            margin-top: 17px;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: -.045em;
+        }
+
+        .section-description {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(9,9,11,.78);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .logo-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 19px;
+            font-weight: 900;
+            box-shadow: 0 0 25px rgba(163,255,79,.17);
+        }
+
+        .nav-link {
+            color: #a1a1aa;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: 760px;
+            align-items: center;
+            padding-top: 135px;
+            padding-bottom: 100px;
+            overflow: hidden;
+        }
+
+        .hero-orb {
+            position: absolute;
+            z-index: -1;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(163,255,79,.10), transparent 68%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .hero-orb.one {
+            top: 10%;
+            right: -180px;
+        }
+
+        .hero-orb.two {
+            bottom: -240px;
+            left: -250px;
+            background: radial-gradient(circle, rgba(94,231,255,.07), transparent 68%);
+        }
+
+        .hero-title {
+            max-width: 760px;
+            font-size: clamp(39px, 6vw, 69px);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -.055em;
+        }
+
+        .hero-subtitle {
+            max-width: 580px;
+            margin-top: 25px;
+            color: #a1a1aa;
+            font-size: clamp(15px, 1.6vw, 17px);
+            line-height: 1.85;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 13px;
+            border: 1px solid rgba(163,255,79,.18);
+            border-radius: 100px;
+            background: rgba(163,255,79,.055);
+            color: #c8ff9f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .35; }
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            margin-inline: auto;
+            padding: 19px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 23px;
+            background: linear-gradient(145deg, rgba(29,29,37,.9), rgba(14,14,18,.95));
+            box-shadow: 0 35px 100px rgba(0,0,0,.4);
+            transform: rotate(2deg);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .browser-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #555560;
+        }
+
+        .browser-address {
+            width: 55%;
+            margin-left: 12px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.045);
+            color: #70707c;
+            font-size: 8px;
+            text-align: center;
+        }
+
+        .mockup-content {
+            padding: 30px 12px 12px;
+        }
+
+        .mockup-line {
+            height: 8px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.11);
+        }
+
+        .mockup-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 15px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .mockup-card {
+            padding: 13px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            background: rgba(255,255,255,.035);
+        }
+
+        .float-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            background: rgba(24,24,31,.94);
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .float-icon {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(163,255,79,.12);
+            color: var(--accent);
+        }
+
+        .float-card.one {
+            top: 22%;
+            left: -38px;
+        }
+
+        .float-card.two {
+            right: -28px;
+            bottom: 14%;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.085);
+            border-radius: 18px;
+            background: #111116;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(163,255,79,.28);
+            box-shadow: 0 25px 60px rgba(0,0,0,.23);
+        }
+
+        .project-preview {
+            position: relative;
+            display: flex;
+            min-height: 220px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .preview-volt {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(251,191,36,.17), transparent 42%),
+                linear-gradient(135deg, #1d1b18, #090909);
+        }
+
+        .preview-construction {
+            background:
+                radial-gradient(circle at 75% 30%, rgba(96,165,250,.20), transparent 42%),
+                linear-gradient(135deg, #111e30, #090d15);
+        }
+
+        .preview-beauty {
+            background:
+                radial-gradient(circle at 50% 40%, rgba(244,114,182,.18), transparent 48%),
+                linear-gradient(135deg, #271724, #110d16);
+        }
+
+        .preview-window {
+            width: 82%;
+            max-width: 300px;
+            padding: 11px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 10px;
+            background: rgba(10,10,12,.82);
+            box-shadow: 0 20px 45px rgba(0,0,0,.28);
+            transform: rotate(-2deg);
+            transition: transform .4s ease;
+        }
+
+        .project-card:hover .preview-window {
+            transform: rotate(0deg) scale(1.025);
+        }
+
+        .preview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .preview-mini-dot {
+            width: 5px;
+            height: 5px;
+            margin-right: 3px;
+            display: inline-block;
+            border-radius: 50%;
+            background: rgba(255,255,255,.35);
+        }
+
+        .preview-heading {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .preview-line {
+            height: 4px;
+            margin-top: 7px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.16);
+        }
+
+        .preview-cta {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 6px;
+            font-weight: 900;
+        }
+
+        .project-content {
+            padding: 23px;
+        }
+
+        .project-tag {
+            display: inline-flex;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.055);
+            color: #b4b4bf;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .project-title {
+            margin-top: 15px;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.025em;
+        }
+
+        .project-description {
+            min-height: 66px;
+            margin-top: 9px;
+            color: #92929e;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .service-card {
+            height: 100%;
+            padding: 27px;
+            border: 1px solid rgba(255,255,255,.085);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #15151b, #101014);
+            transition: .3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(163,255,79,.3);
+            background: linear-gradient(145deg, #191c18, #111116);
+        }
+
+        .service-icon {
+            display: grid;
+            width: 47px;
+            height: 47px;
+            place-items: center;
+            border: 1px solid rgba(163,255,79,.17);
+            border-radius: 13px;
+            background: rgba(163,255,79,.07);
+            color: var(--accent);
+        }
+
+        .service-price {
+            margin-top: 24px;
+            color: var(--accent);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .contact-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 65px 40px;
+            border: 1px solid rgba(163,255,79,.2);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(163,255,79,.12), transparent 35%),
+                linear-gradient(130deg, #171c14, #111116 65%);
+        }
+
+        .contact-panel::after {
+            content: "";
+            position: absolute;
+            top: -150px;
+            right: -120px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(163,255,79,.1);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(163,255,79,.025), 0 0 0 70px rgba(163,255,79,.02);
+            pointer-events: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                min-height: auto;
+                padding-top: 150px;
+                padding-bottom: 90px;
+            }
+
+            .hero-visual {
+                max-width: 390px;
+                margin-top: 55px;
+            }
+
+            .float-card.one {
+                left: -15px;
+            }
+
+            .float-card.two {
+                right: -12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container-custom {
+                width: min(100% - 32px, 1160px);
+            }
+
+            .hero {
+                padding-top: 125px;
+                padding-bottom: 65px;
+            }
+
+            .hero-title {
+                font-size: clamp(37px, 10vw, 52px);
+            }
+
+            .hero-subtitle {
+                margin-top: 19px;
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                max-width: 330px;
+                padding: 14px;
+                margin-top: 45px;
+            }
+
+            .float-card {
+                padding: 9px 11px;
+            }
+
+            .float-card.one {
+                left: -10px;
+            }
+
+            .float-card.two {
+                right: -10px;
+            }
+
+            .float-icon {
+                width: 27px;
+                height: 27px;
+            }
+
+            .section-title {
+                font-size: 34px;
+            }
+
+            .project-preview {
+                min-height: 190px;
+            }
+
+            .project-content {
+                padding: 20px;
+            }
+
+            .project-description {
+                min-height: auto;
+            }
+
+            .service-card {
+                padding: 23px;
+            }
+
+            .contact-panel {
+                padding: 42px 23px;
+                border-radius: 18px;
+            }
+
+            .contact-panel::after {
+                right: -230px;
+            }
+
+            .contact-panel .btn-primary {
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 15px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
 </head>
-<body class="font-sans text-zinc-100 antialiased">
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-ink/75 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-      <a href="#top" class="flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-lime font-display text-sm font-bold text-ink shadow-glow">23</span>
-        <span>
-          <span class="block font-display text-sm tracking-wide">VOLT 23</span>
-          <span class="block text-xs text-zinc-400">Краснодар</span>
-        </span>
-      </a>
-      <nav class="hidden items-center gap-7 text-sm text-zinc-300 md:flex">
-        <a class="hover:text-lime" href="#services">Услуги</a>
-        <a class="hover:text-lime" href="#promo">Акция</a>
-        <a class="hover:text-lime" href="#reviews">Отзывы</a>
-        <a class="hover:text-lime" href="#contacts">Контакты</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <a href="tel:+79182302323" class="hidden text-sm text-zinc-300 lg:block">+7 (918) 230-23-23</a>
-        <button type="button" data-open-lead class="rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink shadow-glow transition hover:bg-white">Записаться</button>
-        <button type="button" id="menu-btn" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню">
-          <span class="block h-0.5 w-4 bg-white"></span>
-        </button>
-      </div>
-    </div>
-    <nav id="mobile-nav" class="hidden border-t border-white/10 px-4 py-3 md:hidden">
-      <div class="flex flex-col gap-3 text-sm">
-        <a href="#services">Услуги</a>
-        <a href="#promo">Акция</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contacts">Контакты</a>
-        <a href="tel:+79182302323" class="text-cyan">+7 (918) 230-23-23</a>
-      </div>
-    </nav>
-  </header>
 
-  <main id="top">
-    <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20">
-      <div>
-        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-cyan">
-          <span class="h-1.5 w-1.5 rounded-full bg-cyan"></span>
-          Бокс без очереди · ежедневно 9:00–21:00
-        </p>
-        <h1 class="font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
-          Краснодарская пыль.<br />
-          <span class="text-lime">Ноль следов.</span>
-        </h1>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-zinc-300">
-          Премиум-мойка, химчистка и керамика в студии VOLT 23. Возвращаем кузову вид нового автомобиля и записываем в день обращения.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <button type="button" data-open-lead class="rounded-full bg-lime px-6 py-3 text-base font-bold text-ink shadow-glow transition hover:bg-white">Записаться на детейлинг</button>
-          <a href="#services" class="rounded-full border border-white/15 px-6 py-3 text-base text-zinc-200 transition hover:border-cyan hover:text-cyan">Смотреть цены</a>
-        </div>
-        <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4">
-          <div>
-            <dt class="text-xs uppercase tracking-wider text-zinc-500">Рейтинг</dt>
-            <dd class="mt-1 font-display text-2xl text-white">4.9</dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wider text-zinc-500">Авто в год</dt>
-            <dd class="mt-1 font-display text-2xl text-white">1 200+</dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wider text-zinc-500">На рынке</dt>
-            <dd class="mt-1 font-display text-2xl text-white">6 лет</dd>
-          </div>
-        </dl>
-      </div>
+<body>
 
-      <div class="relative">
-        <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-lime/10 blur-3xl"></div>
-        <img
-          src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80"
-          alt="Ночной уход за кузовом в детейлинг-студии"
-          class="h-[460px] w-full rounded-[1.75rem] object-cover ring-1 ring-white/10"
-        />
-        <div class="absolute bottom-4 left-4 right-4 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/10 bg-ink/80 p-4 backdrop-blur">
-            <p class="text-xs uppercase tracking-wider text-zinc-400">Керамика 9H</p>
-            <p class="mt-1 font-display text-2xl">от 29 000 ₽</p>
-          </div>
-          <div class="rounded-2xl border border-lime/30 bg-lime p-4 text-ink">
-            <p class="text-xs uppercase tracking-wider">До Нового года</p>
-            <p class="mt-1 font-display text-2xl">−25% на салон</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container-custom">
+            <div class="flex h-[76px] items-center justify-between">
 
-    <div class="overflow-hidden border-y border-white/10 bg-white/[0.03] py-3">
-      <div class="marquee flex w-max gap-8 whitespace-nowrap text-sm uppercase tracking-[0.22em] text-zinc-400">
-        <span>Двухфазная мойка</span><span class="text-lime">·</span>
-        <span>Химчистка салона</span><span class="text-cyan">·</span>
-        <span>Полировка</span><span class="text-lime">·</span>
-        <span>Керамика</span><span class="text-cyan">·</span>
-        <span>Антидождь</span><span class="text-lime">·</span>
-        <span>Диски и резина</span><span class="text-cyan">·</span>
-        <span>Двухфазная мойка</span><span class="text-lime">·</span>
-        <span>Химчистка салона</span><span class="text-cyan">·</span>
-        <span>Полировка</span><span class="text-lime">·</span>
-        <span>Керамика</span><span class="text-cyan">·</span>
-        <span>Антидождь</span><span class="text-lime">·</span>
-        <span>Диски и резина</span><span class="text-cyan">·</span>
-      </div>
-    </div>
+                <a href="#home" class="flex items-center gap-3" aria-label="На главную">
+                    <div class="logo-mark">W.</div>
+                    <div>
+                        <div class="text-[15px] font-extrabold tracking-tight text-white">WEB<span class="text-[#a3ff4f]">DEV</span></div>
+                        <div class="text-[9px] font-semibold tracking-[.15em] text-zinc-500">DIGITAL STUDIO</div>
+                    </div>
+                </a>
 
-    <section id="services" class="mx-auto max-w-6xl px-4 py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan">Прайс</p>
-          <h2 class="mt-2 font-display text-3xl sm:text-4xl">Услуги и цены</h2>
-        </div>
-        <p class="max-w-sm text-sm text-zinc-400">Цены для седана. Кроссовер +20%, внедорожник +35%. Точную смету назовём по фото или на осмотре.</p>
-      </div>
-      <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4" id="service-grid"></div>
-    </section>
+                <nav class="hidden items-center gap-9 md:flex" aria-label="Основная навигация">
+                    <a href="#home" class="nav-link">Главная</a>
+                    <a href="#projects" class="nav-link">Мои работы</a>
+                    <a href="#services" class="nav-link">Услуги и цены</a>
+                    <a href="#contacts" class="nav-link">Контакты</a>
+                </nav>
 
-    <section id="promo" class="mx-auto max-w-6xl px-4 pb-20">
-      <div class="relative overflow-hidden rounded-[2rem] border border-magenta/30 bg-[#140812] p-6 sm:p-10">
-        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-magenta/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 left-10 h-40 w-40 rounded-full bg-lime/10 blur-3xl"></div>
-        <div class="relative grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-magenta">До 31 декабря</p>
-            <h2 class="mt-3 font-display text-3xl leading-tight sm:text-5xl">Блеск к Новому году</h2>
-            <p class="mt-4 max-w-xl text-zinc-300">Готовим машину к праздникам и к поездке на море. Химчистка салона дешевле, а второй слой керамики — в подарок.</p>
-            <ul class="mt-6 space-y-3 text-sm sm:text-base">
-              <li class="flex gap-3"><span class="text-lime">01</span> −25% на химчистку салона по коду <span class="font-bold text-white">NY2027</span></li>
-              <li class="flex gap-3"><span class="text-lime">02</span> Керамика: второй слой в подарок при записи до 31 декабря</li>
-              <li class="flex gap-3"><span class="text-lime">03</span> Подарочный сертификат от 3 000 ₽ — упакуем к празднику</li>
-            </ul>
-            <button type="button" data-open-lead data-service="Предновогодняя акция" class="mt-8 rounded-full bg-white px-6 py-3 font-bold text-ink transition hover:bg-lime">Забрать акцию</button>
-          </div>
-          <div class="rounded-3xl border border-white/10 bg-black/40 p-6 text-center">
-            <p class="text-xs uppercase tracking-[0.18em] text-zinc-400">До полуночи 1 января</p>
-            <div id="countdown" class="mt-4 grid grid-cols-4 gap-2 font-display">
-              <div><div data-unit="days" class="text-3xl text-lime sm:text-4xl">00</div><div class="mt-1 text-[10px] uppercase tracking-wider text-zinc-500">дни</div></div>
-              <div><div data-unit="hours" class="text-3xl text-lime sm:text-4xl">00</div><div class="mt-1 text-[10px] uppercase tracking-wider text-zinc-500">часы</div></div>
-              <div><div data-unit="minutes" class="text-3xl text-lime sm:text-4xl">00</div><div class="mt-1 text-[10px] uppercase tracking-wider text-zinc-500">мин</div></div>
-              <div><div data-unit="seconds" class="text-3xl text-lime sm:text-4xl">00</div><div class="mt-1 text-[10px] uppercase tracking-wider text-zinc-500">сек</div></div>
+                <a href="https://t.me/o10v0"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hidden rounded-[9px] border border-[#a3ff4f]/30 bg-[#a3ff4f]/10 px-4 py-2.5 text-xs font-bold text-[#a3ff4f] transition hover:bg-[#a3ff4f] hover:text-black sm:inline-flex">
+                    Обсудить проект
+                </a>
+
+                <button
+                    id="mobileMenuButton"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white md:hidden"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <svg id="menuOpenIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg id="menuCloseIcon" class="hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
+                </button>
+
             </div>
-            <p class="mt-6 text-sm text-zinc-400">Мест в праздничные дни мало. Бронь держим 2 часа после звонка.</p>
-          </div>
+
+            <nav id="mobileMenu" class="mobile-menu flex-col gap-1 border-t border-white/10 py-4 md:hidden" aria-label="Мобильная навигация">
+                <a href="#home" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Главная</a>
+                <a href="#projects" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Мои работы</a>
+                <a href="#services" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Услуги и цены</a>
+                <a href="#contacts" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Контакты</a>
+                <a href="https://t.me/твой_ник" target="_blank" rel="noopener noreferrer" class="mt-2 rounded-lg bg-[#a3ff4f] px-3 py-3 text-center text-sm font-bold text-black">Написать в Telegram</a>
+            </nav>
         </div>
-      </div>
-    </section>
+    </header>
 
-    <section id="reviews" class="mx-auto max-w-6xl px-4 pb-20">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan">Клиенты</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl">Отзывы после выдачи</h2>
-      <div class="mt-8 grid gap-4 md:grid-cols-2" id="review-grid"></div>
-    </section>
 
-    <section id="contacts" class="mx-auto max-w-6xl px-4 pb-24">
-      <div class="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <div class="rounded-[2rem] border border-white/10 bg-panel p-6 sm:p-8">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan">Контакты</p>
-          <h2 class="mt-2 font-display text-3xl">Приезжайте в бокс</h2>
-          <ul class="mt-6 space-y-4 text-zinc-300">
-            <li>
-              <span class="block text-xs uppercase tracking-wider text-zinc-500">Адрес</span>
-              Краснодар, ул. Солнечная, 23
-            </li>
-            <li>
-              <span class="block text-xs uppercase tracking-wider text-zinc-500">Телефон</span>
-              <a class="text-lg text-white hover:text-lime" href="tel:+79182302323">+7 (918) 230-23-23</a>
-            </li>
-            <li>
-              <span class="block text-xs uppercase tracking-wider text-zinc-500">График</span>
-              Ежедневно, 9:00–21:00
-            </li>
-            <li>
-              <span class="block text-xs uppercase tracking-wider text-zinc-500">Мессенджер</span>
-              <a class="hover:text-lime" href="https://wa.me/79182302323" target="_blank" rel="noreferrer">Написать в WhatsApp</a>
-            </li>
-          </ul>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <button type="button" data-open-lead class="rounded-full bg-lime px-5 py-3 font-bold text-ink">Оставить заявку</button>
-            <a class="rounded-full border border-white/15 px-5 py-3 hover:border-cyan hover:text-cyan" href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%2023" target="_blank" rel="noreferrer">Маршрут</a>
-          </div>
+    <main>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section id="home" class="hero">
+            <div class="hero-orb one"></div>
+            <div class="hero-orb two"></div>
+
+            <div class="container-custom">
+                <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
+
+                    <div class="reveal">
+                        <div class="hero-badge mb-7">
+                            <span class="pulse-dot"></span>
+                            ПРИНИМАЮ НОВЫЕ ПРОЕКТЫ
+                        </div>
+
+                        <h1 class="hero-title">
+                            Разработка современных продающих сайтов и лендингов
+                            <span class="gradient-text">под ключ за 1–3 дня</span>
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Адаптив под любые устройства, высокая скорость загрузки,
+                            подключение заявок в Telegram. Создаю сайты, которые
+                            помогают вашему бизнесу привлекать клиентов.
+                        </p>
+
+                        <div class="mt-9 flex flex-wrap items-center gap-4">
+                            <a href="https://t.me/твой_ник"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-primary glow">
+                                Заказать сайт
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+
+                            <a href="#projects" class="btn-secondary">
+                                Смотреть работы
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 10l5 5 5-5"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">1–3 <span class="text-[#a3ff4f]">дня</span></div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Срок разработки</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">100<span class="text-[#a3ff4f]">%</span></div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Адаптация под мобильные</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">24/7</div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Сайт работает онлайн</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ДЕКОРАТИВНОЕ ПРЕВЬЮ САЙТА -->
+                    <div class="reveal">
+                        <div class="relative mx-auto max-w-[440px]">
+
+                            <div class="hero-visual">
+                                <div class="browser-bar">
+                                    <span class="browser-dot" style="background:#ff6b6b"></span>
+                                    <span class="browser-dot" style="background:#ffd166"></span>
+                                    <span class="browser-dot" style="background:#a3ff4f"></span>
+                                    <div class="browser-address">your-awesome-site.ru</div>
+                                </div>
+
+                                <div class="mockup-content">
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-[10px] font-extrabold tracking-widest text-[#a3ff4f]">YOUR BRAND</div>
+                                        <div class="flex gap-3 text-[7px] text-zinc-500">
+                                            <span>О НАС</span>
+                                            <span>УСЛУГИ</span>
+                                            <span>КОНТАКТЫ</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-12 max-w-[250px]">
+                                        <div class="text-[9px] font-bold uppercase tracking-[.2em] text-[#a3ff4f]">Digital experience</div>
+                                        <div class="mt-3 text-[30px] font-extrabold leading-[1.08] tracking-tight text-white">
+                                            ТВОЙ<br>
+                                            <span class="text-[#a3ff4f]">НОВЫЙ</span><br>
+                                            УРОВЕНЬ
+                                        </div>
+                                        <div class="mt-4 max-w-[180px] text-[8px] leading-relaxed text-zinc-500">
+                                            Современный дизайн, продуманная структура и результат.
+                                        </div>
+                                        <div class="mockup-button">ОСТАВИТЬ ЗАЯВКУ →</div>
+                                    </div>
+
+                                    <div class="mt-10 grid grid-cols-3 gap-2">
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-[#a3ff4f]/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-sky-400/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-purple-400/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="float-card one">
+                                <div class="float-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m5 12 4 4L19 6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-extrabold text-white">Готовый сайт</div>
+                                    <div class="text-[9px] text-zinc-500">Всего за 1–3 дня</div>
+                                </div>
+                            </div>
+
+                            <div class="float-card two">
+                                <div class="float-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                                        <path d="M8 3v18M16 3v18"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-extrabold text-white">Адаптивный дизайн</div>
+                                    <div class="text-[9px] text-zinc-500">Телефон и компьютер</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- МОИ РАБОТЫ -->
+        <section id="projects" class="py-24">
+            <div class="container-custom">
+
+                <div class="reveal mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                    <div>
+                        <div class="section-label">ПОРТФОЛИО</div>
+                        <h2 class="section-title">Мои <span class="gradient-text">работы</span></h2>
+                        <p class="section-description max-w-xl">
+                            Каждый проект создается с учетом особенностей бизнеса,
+                            его аудитории и задач. Вот несколько примеров моих работ.
+                        </p>
+                    </div>
+
+                    <div class="hidden items-center gap-2 text-xs font-semibold text-zinc-500 md:flex">
+                        <span class="h-2 w-2 rounded-full bg-[#a3ff4f]"></span>
+                        3 проекта в портфолио
+                    </div>
+                </div>
+
+
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- ПРОЕКТ 1 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-volt">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-amber-300">
+                                DETAILING STUDIO
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-widest text-amber-400">VOLT 23</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="preview-heading text-white">
+                                    ИДЕАЛЬНЫЙ<br>
+                                    ВНЕШНИЙ ВИД
+                                </div>
+                                <div class="preview-line w-4/5"></div>
+                                <div class="preview-line w-2/3"></div>
+                                <div class="preview-cta bg-amber-400 text-black">ЗАПИСАТЬСЯ</div>
+                                <div class="mt-5 grid grid-cols-3 gap-2">
+                                    <div class="h-10 rounded bg-amber-400/10"></div>
+                                    <div class="h-10 rounded bg-white/5"></div>
+                                    <div class="h-10 rounded bg-amber-400/10"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Автомобильный бизнес</div>
+                            <h3 class="project-title">Студия детейлинга VOLT 23</h3>
+                            <p class="project-description">
+                                Темный премиальный лендинг с прайс-листом,
+                                акциями и формой записи.
+                            </p>
+
+                            <a href="https://crazyponch20.github.io/volt23-detailing/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-secondary mt-6 w-full">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <!-- ПРОЕКТ 2 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-construction">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-sky-300">
+                                CONSTRUCTION
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-widest text-sky-400">ЮГСТРОЙРЕМОНТ</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="preview-heading text-white">
+                                    РЕМОНТ<br>
+                                    ПОД КЛЮЧ
+                                </div>
+                                <div class="preview-line w-4/5"></div>
+                                <div class="preview-line w-3/5"></div>
+                                <div class="preview-cta bg-sky-400 text-black">РАССЧИТАТЬ СТОИМОСТЬ</div>
+                                <div class="mt-5 grid grid-cols-2 gap-2">
+                                    <div class="h-10 rounded bg-sky-400/10"></div>
+                                    <div class="h-10 rounded bg-white/5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Строительство и ремонт</div>
+                            <h3 class="project-title">Ремонт квартир ЮгСтройРемонт</h3>
+                            <p class="project-description">
+                                Сайт строительной компании с калькулятором
+                                стоимости ремонта и заявками.
+                            </p>
+
+                            <a href="#"
+                               class="btn-secondary mt-6 w-full"
+                               aria-label="Сайт ЮгСтройРемонт пока недоступен">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <!-- ПРОЕКТ 3 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-beauty">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-pink-300">
+                                BEAUTY STUDIO
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-[.2em] text-pink-300">LUNA BEAUTY</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 text-center">
+                                    <div class="text-[25px] font-light italic tracking-widest text-pink-200">LUNA</div>
+                                    <div class="mt-1 text-[6px] tracking-[.35em] text-zinc-400">BEAUTY STUDIO</div>
+                                    <div class="mx-auto mt-4 h-px w-12 bg-pink-300/70"></div>
+                                </div>
+
+                                <div class="preview-heading mt-4 text-center text-[12px] font-medium text-white">
+                                    ВРЕМЯ ДЛЯ ТЕБЯ
+                                </div>
+                                <div class="preview-line mx-auto w-3/4"></div>
+                                <div class="preview-cta bg-pink-300 text-black">ЗАПИСАТЬСЯ ОНЛАЙН</div>
+                                <div class="mt-4 grid grid-cols-3 gap-2">
+                                    <div class="h-9 rounded bg-pink-300/10"></div>
+                                    <div class="h-9 rounded bg-pink-300/20"></div>
+                                    <div class="h-9 rounded bg-pink-300/10"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Красота и уход</div>
+                            <h3 class="project-title">Студия красоты LUNA Beauty</h3>
+                            <p class="project-description">
+                                Имиджевый сайт бьюти-студии с интерактивным
+                                прайсом и онлайн-записью.
+                            </p>
+
+                            <a href="#"
+                               class="btn-secondary mt-6 w-full"
+                               aria-label="Сайт LUNA Beauty пока недоступен">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- УСЛУГИ И ЦЕНЫ -->
+        <section id="services" class="border-y border-white/[.055] bg-[#0d0d11] py-24">
+            <div class="container-custom">
+
+                <div class="reveal mb-12 text-center">
+                    <div class="section-label">ЧТО Я ПРЕДЛАГАЮ</div>
+                    <h2 class="section-title">Услуги и <span class="gradient-text">цены</span></h2>
+                    <p class="section-description mx-auto max-w-xl">
+                        Прозрачная стоимость без скрытых платежей.
+                        Подберем подходящий вариант под ваши задачи и бюджет.
+                    </p>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- УСЛУГА 1 -->
+                    <div class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                <path d="M3 9h18M8 4v5"></path>
+                                <path d="m8 14 2 2 5-5"></path>
+                            </svg>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Лендинг под ключ</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Одностраничный продающий сайт для услуги,
+                            продукта или рекламной кампании.
+                        </p>
+
+                        <div class="service-price">от 3 000 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Современный дизайн
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Адаптация под смартфоны
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Подключение заявок
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-secondary mt-7 w-full">
+                            Заказать услугу
+                        </a>
+                    </div>
+
+
+                    <!-- УСЛУГА 2 -->
+                    <div class="service-card gradient-border reveal">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                                    <path d="M8 7h8M8 11h8M8 15h4"></path>
+                                </svg>
+                            </div>
+
+                            <span class="rounded-full border border-[#a3ff4f]/20 bg-[#a3ff4f]/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-[#a3ff4f]">
+                                Популярное
+                            </span>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Сайт-визитка</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Компактный сайт для презентации компании,
+                            специалиста или личного бренда.
+                        </p>
+
+                        <div class="service-price">от 4 500 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Презентация услуг и компании
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Блок контактов и соцсетей
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Удобная мобильная версия
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-primary mt-7 w-full">
+                            Заказать услугу
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+
+                    <!-- УСЛУГА 3 -->
+                    <div class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                            </svg>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Доработка / копирование сайта</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Изменение существующего сайта, обновление
+                            дизайна или создание похожей структуры.
+                        </p>
+
+                        <div class="service-price">от 1 500 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Исправление ошибок
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Изменение блоков и элементов
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Адаптация и улучшения
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-secondary mt-7 w-full">
+                            Заказать услугу
+                        </a>
+                    </div>
+
+                </div>
+
+                <p class="reveal mt-7 text-center text-[11px] leading-6 text-zinc-600">
+                    Итоговая стоимость зависит от сложности проекта и объема работ.
+                    Точная цена согласовывается до начала разработки.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- КОНТАКТЫ -->
+        <section id="contacts" class="py-24">
+            <div class="container-custom">
+
+                <div class="contact-panel reveal text-center">
+                    <div class="relative z-10 mx-auto max-w-2xl">
+
+                        <div class="section-label">ДАВАЙТЕ СОЗДАДИМ ЧТО-ТО КРУТОЕ</div>
+
+                        <h2 class="mt-6 text-4xl font-extrabold leading-tight tracking-[-.045em] sm:text-5xl">
+                            Есть идея для сайта?
+                            <span class="gradient-text">Реализуем её!</span>
+                        </h2>
+
+                        <p class="mx-auto mt-6 max-w-lg text-sm leading-8 text-zinc-400">
+                            Напишите мне в Telegram. Обсудим вашу задачу,
+                            подберем подходящее решение и рассчитаем стоимость.
+                        </p>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-primary mt-9">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21.8 4.2 18.7 19c-.23 1.04-.84 1.3-1.7.81l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.8 13.02l-4.6-1.44c-1-.31-1.02-1 .21-1.49L20.4 3.16c.84-.3 1.57.2 1.4 1.04Z"/>
+                            </svg>
+                            Написать в Telegram
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+
+                        <div class="mt-7 text-[11px] text-zinc-600">
+                            Отвечаю лично и обсуждаю каждый проект индивидуально
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="border-t border-white/[.07] py-8">
+        <div class="container-custom flex flex-col items-center justify-between gap-5 sm:flex-row">
+
+            <a href="#home" class="flex items-center gap-3">
+                <div class="logo-mark !h-8 !w-8 !rounded-lg !text-sm">W.</div>
+                <div class="text-sm font-extrabold text-white">
+                    WEB<span class="text-[#a3ff4f]">DEV</span>
+                </div>
+            </a>
+
+            <div class="text-center text-[11px] text-zinc-600">
+                © <span id="currentYear"></span> WEBDEV. Все права защищены.
+            </div>
+
+            <a href="https://t.me/твой_ник"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="text-xs font-semibold text-zinc-400 transition hover:text-[#a3ff4f]">
+                Telegram ↗
+            </a>
+
         </div>
-        <div class="relative min-h-[320px] overflow-hidden rounded-[2rem] ring-1 ring-white/10">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80" alt="Автомобиль после полировки" class="h-full w-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></div>
-          <div class="absolute bottom-0 p-6 sm:p-8">
-            <p class="font-display text-2xl">Фестивальный микрорайон</p>
-            <p class="mt-2 max-w-md text-zinc-300">Закрытый бокс, своя вода и сушка без разводов. Пока ждёте — кофе и зона ожидания с видом на работу мастера.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="border-t border-white/10">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-zinc-500">
-      <p>© <span id="year"></span> VOLT 23 · детейлинг и автомойка, Краснодар</p>
-      <button type="button" data-open-lead class="text-zinc-300 hover:text-lime">Запись онлайн</button>
-    </div>
-  </footer>
 
-  <dialog id="lead">
-    <div class="sheet overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0d1118] text-zinc-100 shadow-cyan">
-      <div class="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5">
-        <div>
-          <p class="text-xs uppercase tracking-[0.16em] text-cyan">Заявка</p>
-          <h3 class="mt-1 font-display text-2xl">Запишем на удобное время</h3>
-        </div>
-        <button type="button" id="close-lead" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-lg" aria-label="Закрыть">×</button>
-      </div>
-      <form id="lead-form" class="space-y-4 px-6 py-5" novalidate>
-        <label class="block text-sm">
-          <span class="mb-1.5 block text-zinc-400">Имя</span>
-          <input name="name" required autocomplete="name" class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 outline-none ring-lime/40 placeholder:text-zinc-600 focus:ring-2" placeholder="Как к вам обращаться" />
-        </label>
-        <label class="block text-sm">
-          <span class="mb-1.5 block text-zinc-400">Телефон</span>
-          <input name="phone" required inputmode="tel" autocomplete="tel" class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 outline-none ring-lime/40 placeholder:text-zinc-600 focus:ring-2" placeholder="+7 (___) ___-__-__" />
-        </label>
-        <label class="block text-sm">
-          <span class="mb-1.5 block text-zinc-400">Услуга</span>
-          <select name="service" id="service" class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 outline-none ring-lime/40 focus:ring-2"></select>
-        </label>
-        <label class="block text-sm">
-          <span class="mb-1.5 block text-zinc-400">Автомобиль</span>
-          <input name="car" class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 outline-none ring-lime/40 placeholder:text-zinc-600 focus:ring-2" placeholder="Например, Kia K5" />
-        </label>
-        <label class="flex items-start gap-3 text-sm text-zinc-400">
-          <input name="consent" type="checkbox" required class="mt-1 accent-lime" />
-          <span>Согласен на звонок по заявке. Перезвоним в рабочее время, обычно за 15 минут.</span>
-        </label>
-        <p id="form-error" class="hidden text-sm text-magenta"></p>
-        <button type="submit" class="w-full rounded-full bg-lime py-3 font-bold text-ink transition hover:bg-white">Отправить заявку</button>
-      </form>
-      <div id="lead-success" class="hidden px-6 py-10 text-center">
-        <p class="font-display text-3xl text-lime">Заявка принята</p>
-        <p class="mx-auto mt-3 max-w-sm text-zinc-300">Администратор VOLT 23 перезвонит и подтвердит окно. Если удобнее сразу — напишите в WhatsApp.</p>
-        <a href="https://wa.me/79182302323" class="mt-6 inline-flex rounded-full border border-white/15 px-5 py-3 hover:border-cyan hover:text-cyan">Открыть WhatsApp</a>
-      </div>
-    </div>
-  </dialog>
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-  <script>
-    const services = [
-      { name: "Экспресс-мойка", price: "900 ₽", time: "25 минут", note: "Кузов, диски, коврики. Для тех, кто заезжает по пути.", tag: "" },
-      { name: "Комплексная мойка", price: "1 800 ₽", time: "50 минут", note: "Две фазы, сушка без разводов, проёмы и чернение резины.", tag: "Часто берут" },
-      { name: "Детейлинг-мойка", price: "3 400 ₽", time: "90 минут", note: "Ручная мойка, пластик, хром и безопасная химия по кузову.", tag: "" },
-      { name: "Химчистка салона", price: "от 7 900 ₽", time: "1 день", note: "Сиденья, пол, потолок и запах. К праздникам — со скидкой.", tag: "Акция" },
-      { name: "Полировка кузова", price: "от 15 000 ₽", time: "1 день", note: "Убираем паутинку и возвращаем глубину цвета.", tag: "Хит" },
-      { name: "Керамика 9H", price: "от 29 000 ₽", time: "1–2 дня", note: "Защита до 2 лет. Второй слой в подарок до 31 декабря.", tag: "Подарок" },
-      { name: "Диски и резина", price: "1 400 ₽", time: "40 минут", note: "Очистка дисков, керамика на полки и глубокий чёрный борт.", tag: "" },
-      { name: "Сертификат", price: "от 3 000 ₽", time: "в день заказа", note: "Готовый подарок. Номинал назовёте вы, упаковку сделаем мы.", tag: "" }
-    ];
+            // Актуальный год в подвале
+            const currentYear = document.getElementById("currentYear");
 
-    const reviews = [
-      { name: "Анна К.", car: "Kia K5", text: "После лета салон был серым от пыли. Отдали утром, вечером машина пахла как новая, а коврики снова чёрные." },
-      { name: "Дмитрий С.", car: "BMW X5", text: "Керамику нанесли за два дня. На Ростовском шоссе вода скатывается, мойка теперь нужна реже." },
-      { name: "Марина Л.", car: "Toyota Camry", text: "Записалась в тот же день. Комплекс занял меньше часа, разводов на крыше нет — для Краснодара это редкость." },
-      { name: "Игорь П.", car: "Mercedes E", text: "Полировка убрала паутинку на капоте. Цвет снова глубокий, без того «молока», которое было после трёх лет на солнце." }
-    ];
+            if (currentYear) {
+                currentYear.textContent = new Date().getFullYear();
+            }
 
-    const grid = document.getElementById("service-grid");
-    const select = document.getElementById("service");
-    services.forEach((service) => {
-      const card = document.createElement("article");
-      card.className = "flex flex-col rounded-3xl border border-white/10 bg-panel p-5 transition hover:border-lime/40 hover:shadow-glow";
-      card.innerHTML = `
-        <div class="flex items-start justify-between gap-3">
-          <h3 class="font-display text-lg leading-tight">${service.name}</h3>
-          ${service.tag ? `<span class="shrink-0 rounded-full bg-lime/15 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-lime">${service.tag}</span>` : ""}
-        </div>
-        <p class="mt-4 font-display text-3xl">${service.price}</p>
-        <p class="mt-1 text-xs uppercase tracking-wider text-zinc-500">${service.time}</p>
-        <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">${service.note}</p>
-        <button type="button" data-open-lead data-service="${service.name}" class="mt-5 rounded-full border border-white/10 py-2.5 text-sm font-semibold transition hover:border-lime hover:text-lime">Записаться</button>
-      `;
-      grid.appendChild(card);
 
-      const option = document.createElement("option");
-      option.value = service.name;
-      option.textContent = service.name;
-      select.appendChild(option);
-    });
-    const promoOption = document.createElement("option");
-    promoOption.value = "Предновогодняя акция";
-    promoOption.textContent = "Предновогодняя акция";
-    select.appendChild(promoOption);
+            // Мобильное меню
+            const menuButton = document.getElementById("mobileMenuButton");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const openIcon = document.getElementById("menuOpenIcon");
+            const closeIcon = document.getElementById("menuCloseIcon");
 
-    const reviewGrid = document.getElementById("review-grid");
-    reviews.forEach((review) => {
-      const card = document.createElement("figure");
-      card.className = "rounded-3xl border border-white/10 bg-white/[0.03] p-6";
-      card.innerHTML = `
-        <div class="flex items-center justify-between gap-3">
-          <figcaption>
-            <span class="block font-semibold">${review.name}</span>
-            <span class="text-sm text-zinc-500">${review.car}</span>
-          </figcaption>
-          <span class="text-lime" aria-label="Оценка 5 из 5">★★★★★</span>
-        </div>
-        <blockquote class="mt-4 text-zinc-300">«${review.text}»</blockquote>
-      `;
-      reviewGrid.appendChild(card);
-    });
+            function setMobileMenuState(isOpen) {
+                if (!menuButton || !mobileMenu || !openIcon || !closeIcon) {
+                    return;
+                }
 
-    const dialog = document.getElementById("lead");
-    const form = document.getElementById("lead-form");
-    const success = document.getElementById("lead-success");
-    const error = document.getElementById("form-error");
-    const phone = form.phone;
+                mobileMenu.classList.toggle("open", isOpen);
+                openIcon.classList.toggle("hidden", isOpen);
+                closeIcon.classList.toggle("hidden", !isOpen);
 
-    function openLead(serviceName) {
-      success.classList.add("hidden");
-      form.classList.remove("hidden");
-      error.classList.add("hidden");
-      if (serviceName) select.value = serviceName;
-      dialog.showModal();
-    }
+                menuButton.setAttribute("aria-expanded", String(isOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Закрыть меню" : "Открыть меню"
+                );
+            }
 
-    document.querySelectorAll("[data-open-lead]").forEach((button) => {
-      button.addEventListener("click", () => openLead(button.dataset.service || ""));
-    });
-    document.getElementById("close-lead").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
+            if (menuButton) {
+                menuButton.addEventListener("click", function () {
+                    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+                    setMobileMenuState(!isOpen);
+                });
+            }
 
-    phone.addEventListener("input", () => {
-      let digits = phone.value.replace(/\D/g, "");
-      if (digits.startsWith("8")) digits = "7" + digits.slice(1);
-      if (!digits.startsWith("7")) digits = "7" + digits;
-      digits = digits.slice(0, 11);
-      const parts = [digits.slice(1, 4), digits.slice(4, 7), digits.slice(7, 9), digits.slice(9, 11)];
-      let formatted = "+7";
-      if (parts[0]) formatted += " (" + parts[0];
-      if (parts[0] && parts[0].length === 3) formatted += ")";
-      if (parts[1]) formatted += " " + parts[1];
-      if (parts[2]) formatted += "-" + parts[2];
-      if (parts[3]) formatted += "-" + parts[3];
-      phone.value = formatted;
-    });
+            if (mobileMenu) {
+                const mobileLinks = mobileMenu.querySelectorAll("a");
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const digits = phone.value.replace(/\D/g, "");
-      if (!form.name.value.trim() || digits.length !== 11 || !form.consent.checked) {
-        error.textContent = "Укажите имя, полный номер телефона и подтвердите звонок.";
-        error.classList.remove("hidden");
-        return;
-      }
-      form.classList.add("hidden");
-      success.classList.remove("hidden");
-      form.reset();
-      phone.value = "";
-    });
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        setMobileMenuState(false);
+                    });
+                });
+            }
 
-    const menuBtn = document.getElementById("menu-btn");
-    const mobileNav = document.getElementById("mobile-nav");
-    menuBtn.addEventListener("click", () => {
-      const open = mobileNav.classList.toggle("hidden") === false;
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.add("hidden");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
+            // Закрытие меню при нажатии Escape
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMobileMenuState(false);
+                }
+            });
 
-    const deadline = new Date("2027-01-01T00:00:00+03:00").getTime();
-    const units = {
-      days: document.querySelector("[data-unit='days']"),
-      hours: document.querySelector("[data-unit='hours']"),
-      minutes: document.querySelector("[data-unit='minutes']"),
-      seconds: document.querySelector("[data-unit='seconds']")
-    };
-    function tick() {
-      const left = Math.max(0, deadline - Date.now());
-      const totalSeconds = Math.floor(left / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      units.days.textContent = String(days).padStart(2, "0");
-      units.hours.textContent = String(hours).padStart(2, "0");
-      units.minutes.textContent = String(minutes).padStart(2, "0");
-      units.seconds.textContent = String(seconds).padStart(2, "0");
-    }
-    tick();
-    setInterval(tick, 1000);
-    document.getElementById("year").textContent = String(new Date().getFullYear());
-  </script>
+            // Закрытие меню при переходе на десктопную ширину
+            window.addEventListener("resize", function () {
+                if (window.innerWidth >= 768) {
+                    setMobileMenuState(false);
+                }
+            });
+
+
+            // Плавное появление элементов при прокрутке
+            const revealElements = document.querySelectorAll(".reveal");
+
+            if ("IntersectionObserver" in window) {
+                const revealObserver = new IntersectionObserver(
+                    function (entries, observer) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("visible");
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    {
+                        threshold: 0.12,
+                        rootMargin: "0px 0px -35px 0px"
+                    }
+                );
+
+                revealElements.forEach(function (element) {
+                    revealObserver.observe(element);
+                });
+            } else {
+                revealElements.forEach(function (element) {
+                    element.classList.add("visible");
+                });
+            }
+
+        });
+    </script>
+
 </body>
 </html>
